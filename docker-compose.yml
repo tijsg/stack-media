@@ -271,26 +271,6 @@ services:
   #   restart: unless-stopped
 
   ############################
-  # DUCKDNS
-  ############################
-
-  duckdns:
-    image: linuxserver/duckdns:latest
-    container_name: duckdns
-    network_mode: "service:gluetun" # Route through gluetun
-    depends_on:
-      - gluetun
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Brussels
-      - SUBDOMAINS=${DUCKDNS_SUBDOMAIN} # Replace with your DuckDNS subdomain(s)
-      - TOKEN=${DUCKDNS_TOKEN} # Replace with your DuckDNS token
-    restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
-
-  ############################
   # GLUETUN
   ############################
 
