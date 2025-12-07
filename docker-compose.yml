@@ -349,12 +349,6 @@ services:
       - OPENVPN_PASSWORD=${VPN_PASSWORD}
       - SERVER_COUNTRIES=Switzerland
       - TZ=Europe/Brussels
-    healthcheck:
-      interval: 1m
-      timeout: 10s
-      retries: 3
-      start_period: 30s
-      test: ["CMD", "/gluetun/healthcheck.sh"]
     restart: unless-stopped
     labels:
       - com.centurylinklabs.watchtower.enable=true
