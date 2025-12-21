@@ -299,7 +299,6 @@ services:
       - SERVER_COUNTRIES=Switzerland
       - TZ=Europe/Brussels
       - IPV6=off
-      - FIREWALL_OUTBOUND_SUBNETS=192.168.68.0/16
     restart: unless-stopped
     labels:
       - com.centurylinklabs.watchtower.enable=true
