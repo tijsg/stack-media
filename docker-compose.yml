@@ -88,33 +88,6 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   ############################
-  # TAUTULLI
-  ############################
-
-  tautulli:
-    image: lscr.io/linuxserver/tautulli:latest
-    container_name: tautulli
-    depends_on:
-      - plex
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Brussels
-    volumes:
-      - /mnt/.ix-apps/app_mounts/tautulli/config:/config
-    ports:
-      - 8181:8181
-    healthcheck:
-      interval: 1m
-      timeout: 10s
-      retries: 3
-      start_period: 30s
-      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8181 >/dev/null 2>&1"]
-    restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
-
-  ############################
   # RADARR
   ############################
   radarr:
