@@ -239,22 +239,18 @@ services:
   ############################
   # TRANSMISSION
   ############################
+  # Transmission removed by request
 
-  transmission:
-    image: lscr.io/linuxserver/transmission:latest
-    container_name: transmission
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Brussels
-      - USER=admin
-      - PASS=${TRANSMISSION_PASSWORD}
+  ############################
+  # WATCHTOWER
+  ############################
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: watchtower
     volumes:
-      - /mnt/.ix-apps/app_mounts/transmission/data:/config
-      - /mnt/pool-main/media/downloads:/downloads #optional
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --schedule "0 3 * * *" --cleanup
     restart: unless-stopped
     labels:
       - com.centurylinklabs.watchtower.enable=true
@@ -267,8 +263,6 @@ services:
     image: qmcgaw/gluetun
     container_name: gluetun
     ports:
-      - 51413:51413 #transmission
-      - 51413:51413/udp #transmission
       - 6767:6767 #bazarr
       - 6789:6789
       - 7359:7359/udp #jellyfin
@@ -277,7 +271,6 @@ services:
       - 8787:8787 #readarr
       - 8920:8920 #jellyfin
       - 8989:8989 #sonarr
-      - 9091:9091 #transmission
       - 9696:9696 #prowlarr
 
     cap_add:
@@ -286,7 +279,7 @@ services:
       - /dev/net/tun:/dev/net/tun
     environment:
       - DNS_SERVER=on
-      - DNS_UPSTREAM_RESOLVERS=1.1.1.1,1.0.0.1,8.8.8.8,8.8.4.4
+      - DNS_UPSTREAM_RESOLVERS=cloudflare,google,quad9
       - VPN_SERVICE_PROVIDER=${VPN_SERVICE_PROVIDER}
       - OPENVPN_USER=${VPN_USER}
       - OPENVPN_PASSWORD=${VPN_PASSWORD}
