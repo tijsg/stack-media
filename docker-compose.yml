@@ -290,7 +290,6 @@ services:
     restart: unless-stopped
     labels:
       - com.centurylinklabs.watchtower.enable=true
-      - autoheal=true
 
   ############################
   # AUTOHEAL (restart unhealthy containers)
