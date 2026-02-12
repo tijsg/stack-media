@@ -249,7 +249,6 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
-    network_mode: bridge
     ports:
       - 8265:8265
       - 8266:8266
