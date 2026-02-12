@@ -237,6 +237,39 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   ############################
+  # TDARR
+  ############################
+  tdarr:
+    image: ghcr.io/haveagitgat/tdarr:latest
+    container_name: tdarr
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    network_mode: bridge
+    ports:
+      - 8265:8265
+      - 8266:8266
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Brussels
+      - FFMPEG_CONFIGFILE=/home/Tdarr/ffmpeg.txt
+    volumes:
+      - /mnt/.ix-apps/app_mounts/tdarr/config:/home/Tdarr/Documents/Tdarr
+      - /mnt/.ix-apps/app_mounts/tdarr/server:/home/Tdarr/Documents/Tdarr Server
+      - /mnt/.ix-apps/app_mounts/tdarr/logs:/home/Tdarr/Documents/Tdarr Server/Tdarr/Logs
+      - /mnt/pool-main/media/movies:/movies
+      - /mnt/pool-main/media/series:/tv
+      - /tmp:/transcode
+    restart: unless-stopped
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  ############################
   # TRANSMISSION
   ############################
   # Transmission removed by request
