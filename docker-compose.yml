@@ -219,19 +219,19 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   ############################
-  # OVERSEERR
+  # SEERR
   ############################
 
-  overseerr:
-    image: lscr.io/linuxserver/overseerr:latest
-    container_name: overseerr
+  seerr:
+    image: seerr/seerr:latest
+    container_name: seerr
     ports:
       - 5055:5055
     environment:
       - LOG_LEVEL=debug
       - TZ=Europe/Brussels
     volumes:
-      - /mnt/.ix-apps/app_mounts/overseerr/config:/config
+      - /mnt/.ix-apps/app_mounts/seerr/config:/app/config
     restart: unless-stopped
     labels:
       - com.centurylinklabs.watchtower.enable=true
