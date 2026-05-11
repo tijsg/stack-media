@@ -219,19 +219,19 @@ services:
       - com.centurylinklabs.watchtower.enable=true
 
   ############################
-  # JELLYSEERR
+  # OVERSEERR
   ############################
 
-  jellyseerr:
-    image: fallenbagel/jellyseerr:latest
-    container_name: jellyseerr
+  overseerr:
+    image: lscr.io/linuxserver/overseerr:latest
+    container_name: overseerr
     ports:
       - 5055:5055
     environment:
       - LOG_LEVEL=debug
       - TZ=Europe/Brussels
     volumes:
-      - /mnt/.ix-apps/app_mounts/jellyseerr/config:/app/config
+      - /mnt/.ix-apps/app_mounts/overseerr/config:/config
     restart: unless-stopped
     labels:
       - com.centurylinklabs.watchtower.enable=true
@@ -304,6 +304,7 @@ services:
       - 8920:8920 #jellyfin
       - 8989:8989 #sonarr
       - 9696:9696 #prowlarr
+      - 8000:8000 #gluetun control server
 
     cap_add:
       - NET_ADMIN
@@ -319,6 +320,27 @@ services:
       - SERVER_COUNTRIES=Switzerland
       - TZ=Europe/Brussels
       - IPV6=off
+      - UPDATER_PERIOD=24h
+      - HEALTH_VPN_DURATION_INITIAL=30s
+      - HEALTH_SERVER_ADDRESS=127.0.0.1:9999
+      - OPENVPN_PROTOCOL=udp
+      - OPENVPN_CIPHER=aes-256-gcm
+      - OPENVPN_AUTH=sha512
+      - OPENVPN_ROOT=no
+      - OPENVPN_VERBOSITY=2
+      - OPENVPN_PROCESS_USER=root
+    volumes:
+      - /mnt/.ix-apps/app_mounts/gluetun:/gluetun
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:8000/v1/publicip/ip 2>&1 | grep -qv 'ERROR'",
+        ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     restart: unless-stopped
     labels:
       - com.centurylinklabs.watchtower.enable=true
