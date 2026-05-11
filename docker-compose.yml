@@ -225,6 +225,7 @@ services:
   seerr:
     image: seerr/seerr:latest
     container_name: seerr
+    user: "0:0"
     ports:
       - 5055:5055
     environment:
