@@ -279,6 +279,7 @@ services:
       - /dev/net/tun:/dev/net/tun
     environment:
       - DNS_SERVER=on
+      - DNS_UPSTREAM_RESOLVER_TYPE=doh
       - DNS_UPSTREAM_RESOLVERS=cloudflare,google,quad9
       - FIREWALL_OUTBOUND_SUBNETS=192.168.68.0/24
       - VPN_SERVICE_PROVIDER=${VPN_SERVICE_PROVIDER}
@@ -287,7 +288,7 @@ services:
       - SERVER_COUNTRIES=Switzerland
       - TZ=Europe/Brussels
       - IPV6=off
-      - UPDATER_PERIOD=24h
+      - UPDATER_PERIOD=0
       - HEALTH_VPN_DURATION_INITIAL=30s
       - HEALTH_SERVER_ADDRESS=127.0.0.1:9999
       - OPENVPN_PROTOCOL=udp
