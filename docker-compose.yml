@@ -239,6 +239,12 @@ services:
       - PUID=950
       - PGID=950
       - TZ=Europe/Brussels
+      - serverIP=0.0.0.0
+      - serverPort=8266
+      - webUIPort=8265
+      - internalNode=true
+      - inContainer=true
+      - nodeName=InternalNode
       - FFMPEG_CONFIGFILE=/home/Tdarr/ffmpeg.txt
     volumes:
       - /mnt/.ix-apps/app_mounts/tdarr/config:/home/Tdarr/Documents/Tdarr
