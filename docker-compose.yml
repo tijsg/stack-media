@@ -22,8 +22,6 @@ services:
       start_period: 30s
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:6789 >/dev/null 2>&1"]
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
   ############################
   # JELLYFIN
   ############################
@@ -55,8 +53,6 @@ services:
       start_period: 30s
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8096 >/dev/null 2>&1"]
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # PLEX
@@ -84,8 +80,6 @@ services:
       - /mnt/pool-main/media/series:/tv
       - /mnt/pool-main/media/movies:/movies
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # RADARR
@@ -106,8 +100,6 @@ services:
       - /mnt/pool-main/media/movies:/movies #optional
       - /mnt/pool-main/media/downloads:/downloads #optional
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # SONARR
@@ -135,8 +127,6 @@ services:
       start_period: 30s
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8989 >/dev/null 2>&1"]
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # PROWLARR
@@ -161,8 +151,6 @@ services:
       start_period: 30s
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:9696 >/dev/null 2>&1"]
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # BAZARR
@@ -189,8 +177,6 @@ services:
       start_period: 30s
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:6767 >/dev/null 2>&1"]
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # LIDARR
@@ -215,8 +201,6 @@ services:
       start_period: 30s
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8686 >/dev/null 2>&1"]
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # SEERR
@@ -234,8 +218,6 @@ services:
     volumes:
       - /mnt/.ix-apps/app_mounts/seerr/config:/app/config
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # TDARR
@@ -266,27 +248,11 @@ services:
       - /mnt/pool-main/media/series:/tv
       - /tmp:/transcode
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # TRANSMISSION
   ############################
   # Transmission removed by request
-
-  ############################
-  # WATCHTOWER
-  ############################
-
-  watchtower:
-    image: containrrr/watchtower:latest
-    container_name: watchtower
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    command: --schedule "0 3 * * *" --cleanup
-    restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # GLUETUN
@@ -333,8 +299,6 @@ services:
     volumes:
       - /mnt/.ix-apps/app_mounts/gluetun:/gluetun
     restart: unless-stopped
-    labels:
-      - com.centurylinklabs.watchtower.enable=true
 
   ############################
   # AUTOHEAL (restart unhealthy containers)
