@@ -1,0 +1,16 @@
+{
+    "pathTranslators": [
+        {
+            "server": "/movies",
+            "node": "/movies"
+        },
+        {
+            "server": "/tv",
+            "node": "/tv"
+        },
+        {
+            "server": "/transcode",
+            "node": "/transcode"
+        }
+    ]
+}

@@ -250,6 +250,7 @@ services:
       - /mnt/.ix-apps/app_mounts/tdarr/config:/home/Tdarr/Documents/Tdarr
       - /mnt/.ix-apps/app_mounts/tdarr/server:/home/Tdarr/Documents/Tdarr Server
       - /mnt/.ix-apps/app_mounts/tdarr/logs:/home/Tdarr/Documents/Tdarr Server/Tdarr/Logs
+      - ./tdarr/Tdarr_Node_Config.json:/app/configs/Tdarr_Node_Config.json
       - /mnt/pool-main/media/movies:/movies
       - /mnt/pool-main/media/series:/tv
       - /tmp:/transcode
