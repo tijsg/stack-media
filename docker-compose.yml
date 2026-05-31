@@ -245,15 +245,12 @@ services:
       - internalNode=true
       - inContainer=true
       - nodeName=InternalNode
-      - FFMPEG_CONFIGFILE=/home/Tdarr/ffmpeg.txt
     volumes:
-      - /mnt/.ix-apps/app_mounts/tdarr/config:/home/Tdarr/Documents/Tdarr
-      - /mnt/.ix-apps/app_mounts/tdarr/server:/home/Tdarr/Documents/Tdarr Server
-      - /mnt/.ix-apps/app_mounts/tdarr/logs:/home/Tdarr/Documents/Tdarr Server/Tdarr/Logs
-      - ./tdarr/Tdarr_Node_Config.json:/app/configs/Tdarr_Node_Config.json
-      - /mnt/pool-main/media/movies:/movies
-      - /mnt/pool-main/media/series:/tv
-      - /tmp:/transcode
+      - /mnt/.ix-apps/app_mounts/tdarr/server:/app/server
+      - /mnt/.ix-apps/app_mounts/tdarr/config:/app/configs
+      - /mnt/.ix-apps/app_mounts/tdarr/logs:/app/logs
+      - /mnt/pool-main/media:/media
+      - /tmp:/temp
     restart: unless-stopped
 
   ############################
