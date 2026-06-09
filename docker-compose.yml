@@ -296,10 +296,8 @@ services:
       - HEALTH_VPN_DURATION_INITIAL=30s
       - HEALTH_SERVER_ADDRESS=127.0.0.1:9999
       - OPENVPN_PROTOCOL=udp
-      - OPENVPN_CIPHER=aes-256-gcm
-      - OPENVPN_AUTH=sha512
       - OPENVPN_ROOT=no
-      - OPENVPN_VERBOSITY=2
+      - OPENVPN_VERBOSITY=4
       - OPENVPN_PROCESS_USER=root
     volumes:
       - /mnt/.ix-apps/app_mounts/gluetun:/gluetun
