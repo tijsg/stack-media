@@ -317,3 +317,17 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
+
+  ############################
+  # NIGHTLY STACK RESTART (2AM)
+  ############################
+  stack-restarter:
+    image: docker:cli
+    container_name: stack-restarter
+    environment:
+      - STACK_PROJECT_NAME=${STACK_PROJECT_NAME:-stack-media}
+    command: >
+      sh -c "echo '0 2 * * * docker ps --filter label=com.docker.compose.project=$${STACK_PROJECT_NAME} --format {{.Names}} | grep -v ^stack-restarter$ | xargs -r docker restart' > /etc/crontabs/root && crond -f -l 2"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
