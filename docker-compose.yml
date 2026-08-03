@@ -295,8 +295,13 @@ services:
       - /dev/net/tun:/dev/net/tun
     environment:
       - TZ=Europe/Brussels
-      - DNS_UPSTREAM_RESOLVER_TYPE=doh
+      # DNS-over-TLS is Gluetun's default and is generally more robust through
+      # VPN endpoints than the short-lived HTTPS connections used by DoH.
+      - DNS_UPSTREAM_RESOLVER_TYPE=dot
       - DNS_UPSTREAM_RESOLVERS=cloudflare,google,quad9
+      # PMTUD repeatedly falls back to this value in the logs. Pin it to avoid
+      # path-MTU probing during every VPN reconnect.
+      - WIREGUARD_MTU=1320
       - FIREWALL_OUTBOUND_SUBNETS=192.168.68.0/24
       - VPN_TYPE=wireguard
       - VPN_SERVICE_PROVIDER=nordvpn
@@ -304,8 +309,10 @@ services:
       - SERVER_COUNTRIES=Switzerland
       - IPV6=off
       - UPDATER_PERIOD=480h
-    labels:
-      autoheal: "true"
+    # Do not let autoheal restart this container when Gluetun briefly reports
+    # unhealthy while it performs its own in-process VPN recovery. A container
+    # restart would tear down the shared network namespace used by the *arr
+    # services.
     volumes:
       - /mnt/.ix-apps/app_mounts/gluetun:/gluetun
     restart: unless-stopped
