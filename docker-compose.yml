@@ -82,6 +82,7 @@ services:
       - /mnt/.ix-apps/app_mounts/plex/config:/config
       - /mnt/pool-main/media/series:/tv
       - /mnt/pool-main/media/movies:/movies
+      - /mnt/pool-main/media/music:/music
     restart: unless-stopped
 
   ############################
@@ -272,7 +273,32 @@ services:
   ############################
   # TRANSMISSION
   ############################
-  # Transmission removed by request
+  transmission:
+    image: lscr.io/linuxserver/transmission:latest
+    container_name: transmission
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Brussels
+      - USER=admin
+      - PASS=${TRANSMISSION_PASSWORD}
+    volumes:
+      - /mnt/.ix-apps/app_mounts/transmission/config:/config
+      - /mnt/pool-main/media/downloads:/downloads
+    healthcheck:
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+      # No -f: with auth enabled Transmission answers 401, which still means it's up.
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:9091"]
+    labels:
+      autoheal: "true"
+    restart: unless-stopped
 
   ############################
   # GLUETUN
@@ -288,6 +314,7 @@ services:
       - 8686:8686 #lidarr
       - 8989:8989 #sonarr
       - 9696:9696 #prowlarr
+      - 9091:9091 #transmission
 
     cap_add:
       - NET_ADMIN
