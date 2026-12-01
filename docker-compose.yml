@@ -30,13 +30,6 @@ services:
   ############################
   jellyfin:
     image: lscr.io/linuxserver/jellyfin:latest
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     container_name: jellyfin
     network_mode: bridge
     ports:
@@ -64,13 +57,6 @@ services:
   plex:
     image: lscr.io/linuxserver/plex:latest
     container_name: plex
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     network_mode: host
     environment:
       - PUID=1000
@@ -242,13 +228,6 @@ services:
   tdarr:
     image: ghcr.io/haveagitgat/tdarr:latest
     container_name: tdarr
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     ports:
       - 8265:8265
       - 8266:8266

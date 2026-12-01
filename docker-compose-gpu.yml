@@ -1,0 +1,26 @@
+---
+# GPU override: adds NVIDIA GPU access to the transcoding services.
+# Requires the NVIDIA driver + NVIDIA Container Toolkit on the host.
+#
+# Use together with the base file:
+#   docker compose -f docker-compose.yml -f docker-compose-gpu.yml up -d
+# or set in .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose-gpu.yml
+# Portainer (Git stack): add docker-compose-gpu.yml under "Additional paths".
+
+x-nvidia-gpu: &nvidia-gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  jellyfin:
+    <<: *nvidia-gpu
+  plex:
+    <<: *nvidia-gpu
+  tdarr:
+    <<: *nvidia-gpu
