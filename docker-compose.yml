@@ -308,7 +308,7 @@ services:
       # PMTUD repeatedly falls back to this value in the logs. Pin it to avoid
       # path-MTU probing during every VPN reconnect.
       - WIREGUARD_MTU=1320
-      - FIREWALL_OUTBOUND_SUBNETS=192.168.68.0/24
+      - FIREWALL_OUTBOUND_SUBNETS=${FIREWALL_OUTBOUND_SUBNETS:-192.168.68.0/24}
       - VPN_TYPE=wireguard
       - VPN_SERVICE_PROVIDER=nordvpn
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
